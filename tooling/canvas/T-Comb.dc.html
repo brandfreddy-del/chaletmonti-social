@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template Social/Comb</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/uye6qpg.css">
+<style>
+@font-face{font-family:"Argentum Sans";font-weight:400;font-style:normal;font-display:block;src:url("/_blob/d181a8fce98f58742397daaae91e7baf") format("woff2")}
+@font-face{font-family:"Argentum Sans";font-weight:300;font-style:normal;font-display:block;src:url("/_blob/db5d027db4c51caa876dcf3389a9ef05") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Argentum Sans', sans-serif">
+<div style="{{imgBox}}">
+<img src="{{image}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.1)"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(166deg, rgba(0,0,0,0) 59.8%, rgba(0,0,0,0.7) 93.5%)"></div>
+</div>
+<div style="{{headBox}}">
+<span>{{wordA}}</span>
+<span>&amp;</span>
+<span>{{wordB}}</span>
+</div>
+<p style="{{copyBox}}">{{copy}}</p>
+<p style="{{ctaBox}}">{{cta}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["unten","oben"],"default":"unten","section":"Template"},"theme":{"editor":"enum","options":["Soil","Snow","Ice","Forest","Velvet"],"default":"Snow","section":"Template"},"image":{"editor":"text","default":"/_blob/a23765ea4b709d1e95675d5f44dff24a","section":"Inhalt"},"wordA":{"editor":"text","default":"holiday","section":"Inhalt"},"wordB":{"editor":"text","default":"family","section":"Inhalt"},"copy":{"editor":"text","default":"spontan über die feiertage ins\nchalet monti. mit der ganzen familie\nin ungezwungener atmosphäre","section":"Inhalt"},"cta":{"editor":"text","default":"jetzt buchen","section":"Inhalt"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var THEMES = {
+      Soil:   { bg: '#1c1619', fg: '#f2f2f2' },
+      Snow:   { bg: '#f2f2f2', fg: '#1c1619' },
+      Ice:    { bg: '#c3dbff', fg: '#223125' },
+      Forest: { bg: '#223125', fg: '#f2f2f2' },
+      Velvet: { bg: '#560000', fg: '#f2f2f2' }
+    };
+    var t = THEMES[this.props.theme] || THEMES.Snow;
+    var oben = (this.props.variant || 'unten') === 'oben';
+    var label = "margin: 0; position: absolute; font-family: 'Argentum Sans', sans-serif; font-weight: 400; font-size: 18px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase; white-space: pre-line; ";
+    return {
+      bg: t.bg,
+      fg: t.fg,
+      image: this.props.image ?? '/_blob/a23765ea4b709d1e95675d5f44dff24a',
+      wordA: this.props.wordA ?? 'holiday',
+      wordB: this.props.wordB ?? 'family',
+      copy: this.props.copy ?? 'spontan über die feiertage ins\nchalet monti. mit der ganzen familie\nin ungezwungener atmosphäre',
+      cta: this.props.cta ?? 'jetzt buchen',
+      imgBox: 'position: absolute; left: 0; width: 1080px; height: 675px; overflow: hidden; top: ' + (oben ? '0' : '675px') + ';',
+      headBox: "position: absolute; left: 50px; width: 980px; display: flex; justify-content: space-between; align-items: flex-start; font-family: 'trajan-sans-pro', 'Trajan Sans Pro', serif; font-weight: 600; font-size: 85px; line-height: 130%; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; top: " + (oben ? '715px' : '548px') + ';',
+      copyBox: label + 'left: 50px; ' + (oben ? 'bottom: 50px;' : 'top: 50px;'),
+      ctaBox: label + 'right: 50px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; ' + (oben ? 'bottom: 50px;' : 'top: 50px;')
+    };
+  }
+}
+</script>
+</body>
+</html>

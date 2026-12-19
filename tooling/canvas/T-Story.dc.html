@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template Social/Story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/uye6qpg.css">
+<style>
+@font-face{font-family:"Argentum Sans";font-weight:400;font-style:normal;font-display:block;src:url("/_blob/d181a8fce98f58742397daaae91e7baf") format("woff2")}
+@font-face{font-family:"Argentum Sans";font-weight:300;font-style:normal;font-display:block;src:url("/_blob/db5d027db4c51caa876dcf3389a9ef05") format("woff2")}
+.cm-lockup{-webkit-mask:url("/_blob/c0478b1c4ad7412a573231b7ebd4142d") center/contain no-repeat;mask:url("/_blob/c0478b1c4ad7412a573231b7ebd4142d") center/contain no-repeat;background-color:currentColor}
+.cm-trajan{margin:0;font-family:'trajan-sans-pro','Trajan Sans Pro',serif;font-weight:600;letter-spacing:0.02em;text-transform:uppercase}
+.cm-cap{margin:0;font-weight:400;font-size:24px;line-height:130%;letter-spacing:0.16em;text-transform:uppercase}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1920px; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Argentum Sans', sans-serif">
+
+<sc-if value="{{showImage}}" hint-placeholder-val="{{ false }}">
+<img src="{{image}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}})"></div>
+</sc-if>
+<sc-if value="{{showPlaceholder}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: repeating-linear-gradient(135deg, #7d7772 0 40px, #857f7a 40px 80px)"></div>
+<p class="cm-cap" style="position: absolute; left: 0; right: 0; top: 1010px; text-align: center; color: #f2f2f2; opacity: 0.85">Bild einfügen</p>
+</sc-if>
+
+<div class="cm-lockup" role="img" aria-label="Chalet Monti" style="position: absolute; left: 430px; top: 250px; width: 220px; height: 251px; color: {{logo}}"></div>
+
+<sc-if value="{{isClaim}}" hint-placeholder-val="{{ true }}">
+<h1 class="cm-trajan" style="position: absolute; left: 40px; right: 40px; top: 50%; transform: translateY(-46%); font-size: {{size}}px; line-height: 116%; text-align: center; color: {{accent}}; white-space: pre-line">{{headline}}</h1>
+</sc-if>
+
+<sc-if value="{{isCountdown}}" hint-placeholder-val="{{ false }}">
+<h1 class="cm-trajan" style="position: absolute; left: 0; right: 0; top: 760px; font-size: 420px; line-height: 100%; text-align: center; color: {{accent}}">{{number}}</h1>
+<h2 class="cm-trajan" style="position: absolute; left: 60px; right: 60px; top: 1230px; font-size: 64px; line-height: 125%; text-align: center; white-space: pre-line">{{headline}}</h2>
+</sc-if>
+
+<sc-if value="{{isBaustelle}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 900px; background: linear-gradient(0deg, rgba(0,0,0,0.55), rgba(0,0,0,0))"></div>
+<h1 class="cm-trajan" style="position: absolute; left: 60px; right: 60px; bottom: 420px; font-size: 96px; line-height: 118%; text-align: center; color: #f2f2f2; white-space: pre-line">{{headline}}</h1>
+</sc-if>
+
+<p style="margin: 0; position: absolute; left: 0; right: 0; bottom: 330px; text-align: center; font-weight: 300; font-size: 30px; letter-spacing: 0.04em; color: {{lineColor}}">{{line1}}</p>
+<p class="cm-cap" style="position: absolute; left: 0; right: 0; bottom: 270px; text-align: center; font-size: 26px; color: {{lineColor}}">{{line2}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["claim","countdown","baustelle"],"default":"claim","section":"Template"},"theme":{"editor":"enum","options":["Soil","Snow","Ice","Forest","Velvet"],"default":"Forest","section":"Template"},"image":{"editor":"text","default":"","section":"Inhalt"},"dim":{"editor":"range","min":0,"max":0.7,"step":0.05,"default":0.35,"section":"Template"},"size":{"editor":"range","min":80,"max":170,"step":2,"default":150,"section":"Inhalt"},"number":{"editor":"text","default":"12","section":"Inhalt"},"headline":{"editor":"text","default":"Book\nyour\nstay","section":"Inhalt"},"line1":{"editor":"text","default":"heute buchen","section":"Inhalt"},"line2":{"editor":"text","default":"ab 26.12. einchecken","section":"Inhalt"},"$preview":{"width":1080,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var THEMES = {
+      Soil:   { bg: '#1c1619', fg: '#f2f2f2', logo: '#f2f2f2', accent: '#f2f2f2' },
+      Snow:   { bg: '#f2f2f2', fg: '#560000', logo: '#560000', accent: '#560000' },
+      Ice:    { bg: '#c3dbff', fg: '#223125', logo: '#223125', accent: '#223125' },
+      Forest: { bg: '#223125', fg: '#f2f2f2', logo: '#f2f2f2', accent: '#c3dbff' },
+      Velvet: { bg: '#560000', fg: '#f2f2f2', logo: '#f2f2f2', accent: '#f2f2f2' }
+    };
+    var p = this.props;
+    var v = p.variant || 'claim';
+    var hasImg = !!p.image;
+    var t = THEMES[p.theme] || THEMES.Forest;
+    var onPhoto = hasImg || v === 'baustelle';
+    return {
+      bg: t.bg, fg: onPhoto ? '#f2f2f2' : t.fg,
+      logo: onPhoto ? '#f2f2f2' : t.logo,
+      accent: onPhoto ? '#f2f2f2' : t.accent,
+      lineColor: onPhoto ? '#f2f2f2' : t.fg,
+      showImage: hasImg, showPlaceholder: !hasImg && v === 'baustelle',
+      image: p.image || '', dim: p.dim ?? 0.35,
+      isClaim: v === 'claim', isCountdown: v === 'countdown', isBaustelle: v === 'baustelle',
+      label: p.label ?? '', size: p.size ?? 150, number: p.number ?? '12',
+      headline: p.headline ?? 'Book\nyour\nstay',
+      line1: p.line1 ?? 'heute buchen', line2: p.line2 ?? 'ab 26.12. einchecken'
+    };
+  }
+}
+</script>
+</body>
+</html>

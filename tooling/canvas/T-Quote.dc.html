@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template Social/Quote</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/uye6qpg.css">
+<style>
+@font-face{font-family:"Argentum Sans";font-weight:400;font-style:normal;font-display:block;src:url("/_blob/d181a8fce98f58742397daaae91e7baf") format("woff2")}
+@font-face{font-family:"Argentum Sans";font-weight:300;font-style:normal;font-display:block;src:url("/_blob/db5d027db4c51caa876dcf3389a9ef05") format("woff2")}
+.cm-signet{-webkit-mask:url("/_blob/20727efd82885c61b09f5cd230ad51d8") center/contain no-repeat;mask:url("/_blob/20727efd82885c61b09f5cd230ad51d8") center/contain no-repeat;background-color:currentColor}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Argentum Sans', sans-serif">
+<h1 style="margin: 0; position: absolute; left: 50px; top: 50px; width: 980px; font-family: 'trajan-sans-pro', 'Trajan Sans Pro', serif; font-weight: 600; font-size: 85px; line-height: 122%; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; white-space: pre-line">{{headline}}</h1>
+<div class="cm-signet" role="img" aria-label="Chalet Monti Signet" style="position: absolute; left: 467px; top: 691px; width: 145px; height: 166px; color: {{logo}}"></div>
+<p style="margin: 0; position: absolute; left: 0; right: 0; bottom: 50px; text-align: center; font-weight: 400; font-size: 18px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase; white-space: pre-line">{{copy}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Soil","Snow","Ice","Forest","Velvet"],"default":"Snow","section":"Template"},"headline":{"editor":"text","default":"Ankommen, auspacken &amp; nicht mehr weg wollen","section":"Inhalt"},"copy":{"editor":"text","default":"spontan über die feiertage ins\nchalet monti. mit der ganzen familie\nin ungezwungener atmosphäre","section":"Inhalt"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var THEMES = {
+      Soil:   { bg: '#1c1619', fg: '#f2f2f2', logo: '#f2f2f2' },
+      Snow:   { bg: '#f2f2f2', fg: '#1c1619', logo: '#1c1619' },
+      Ice:    { bg: '#c3dbff', fg: '#223125', logo: '#1c1619' },
+      Forest: { bg: '#223125', fg: '#f2f2f2', logo: '#f2f2f2' },
+      Velvet: { bg: '#560000', fg: '#f2f2f2', logo: '#f2f2f2' }
+    };
+    var t = THEMES[this.props.theme] || THEMES.Snow;
+    return {
+      bg: t.bg, fg: t.fg, logo: t.logo,
+      headline: this.props.headline ?? 'Ankommen, auspacken & nicht mehr weg wollen',
+      copy: this.props.copy ?? 'spontan über die feiertage ins\nchalet monti. mit der ganzen familie\nin ungezwungener atmosphäre'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template Social/Image</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/uye6qpg.css">
+<style>
+@font-face{font-family:"Argentum Sans";font-weight:400;font-style:normal;font-display:block;src:url("/_blob/d181a8fce98f58742397daaae91e7baf") format("woff2")}
+@font-face{font-family:"Argentum Sans";font-weight:300;font-style:normal;font-display:block;src:url("/_blob/db5d027db4c51caa876dcf3389a9ef05") format("woff2")}
+.cm-signet{-webkit-mask:url("/_blob/20727efd82885c61b09f5cd230ad51d8") center/contain no-repeat;mask:url("/_blob/20727efd82885c61b09f5cd230ad51d8") center/contain no-repeat;background-color:currentColor}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Argentum Sans', sans-serif">
+<img src="{{image}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,{{dim}})"></div>
+<sc-if value="{{isHeadline}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50px; top: 634px; width: 980px; display: flex; flex-direction: column; align-items: center">
+<h1 style="margin: 0; font-family: 'trajan-sans-pro', 'Trajan Sans Pro', serif; font-weight: 600; font-size: 65px; line-height: 130%; letter-spacing: 0.02em; text-transform: uppercase; text-align: center; white-space: nowrap">{{headline}}</h1>
+<p style="margin: 0; font-weight: 400; font-size: 12.78px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase; text-align: center">{{subline}}</p>
+</div>
+</sc-if>
+<sc-if value="{{isLine}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; position: absolute; left: 0; right: 0; top: 1201px; text-align: center; font-weight: 400; font-size: 17.17px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase">{{lineTop}}</p>
+<p style="margin: 0; position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font-weight: 300; font-size: 18px; line-height: 130%; letter-spacing: 0.04em">{{lineMid}}</p>
+<p style="margin: 0; position: absolute; left: 0; right: 0; top: 1278px; text-align: center; font-weight: 400; font-size: 17.17px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase">{{lineBottom}}</p>
+</sc-if>
+<sc-if value="{{isSignet}}" hint-placeholder-val="{{ false }}">
+<div class="cm-signet" role="img" aria-label="Chalet Monti Signet" style="position: absolute; left: 467px; top: 1130px; width: 145px; height: 166px; color: {{logo}}"></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"variant":{"editor":"enum","options":["headline","line","signet"],"default":"headline","section":"Template"},"theme":{"editor":"enum","options":["Soil","Snow","Ice","Forest","Velvet"],"default":"Soil","section":"Template"},"dim":{"editor":"range","min":0,"max":0.6,"step":0.05,"default":0.4,"section":"Template"},"image":{"editor":"text","default":"/_blob/21ba09f4cf013bf7b1a3c1bbb5d1f57b","section":"Inhalt"},"headline":{"editor":"text","default":"Ski saison 2026","section":"Inhalt"},"subline":{"editor":"text","default":"Season opening am 10.12.","section":"Inhalt"},"lineTop":{"editor":"text","default":"Barbecue special offer","section":"Inhalt"},"lineMid":{"editor":"text","default":"im","section":"Inhalt"},"lineBottom":{"editor":"text","default":"Chalet monti","section":"Inhalt"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var THEMES = {
+      Soil:   { bg: '#1c1619', fg: '#f2f2f2', logo: '#f2f2f2' },
+      Snow:   { bg: '#f2f2f2', fg: '#1c1619', logo: '#1c1619' },
+      Ice:    { bg: '#c3dbff', fg: '#223125', logo: '#1c1619' },
+      Forest: { bg: '#223125', fg: '#f2f2f2', logo: '#f2f2f2' },
+      Velvet: { bg: '#560000', fg: '#f2f2f2', logo: '#f2f2f2' }
+    };
+    var t = THEMES[this.props.theme] || THEMES.Soil;
+    var v = this.props.variant || 'headline';
+    return {
+      bg: t.bg, fg: t.fg, logo: t.logo,
+      dim: this.props.dim ?? 0.4,
+      isHeadline: v === 'headline', isLine: v === 'line', isSignet: v === 'signet',
+      image: this.props.image ?? '/_blob/21ba09f4cf013bf7b1a3c1bbb5d1f57b',
+      headline: this.props.headline ?? 'Ski saison 2026',
+      subline: this.props.subline ?? 'Season opening am 10.12.',
+      lineTop: this.props.lineTop ?? 'Barbecue special offer',
+      lineMid: this.props.lineMid ?? 'im',
+      lineBottom: this.props.lineBottom ?? 'Chalet monti'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Template Social/Text</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/uye6qpg.css">
+<style>
+@font-face{font-family:"Argentum Sans";font-weight:400;font-style:normal;font-display:block;src:url("/_blob/d181a8fce98f58742397daaae91e7baf") format("woff2")}
+@font-face{font-family:"Argentum Sans";font-weight:300;font-style:normal;font-display:block;src:url("/_blob/db5d027db4c51caa876dcf3389a9ef05") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1080px; height: 1350px; overflow: hidden; background: {{bg}}; color: {{fg}}; font-family: 'Argentum Sans', sans-serif; font-weight: 400; font-size: 18px; line-height: 130%; letter-spacing: 0.16em; text-transform: uppercase">
+<p style="margin: 0; position: absolute; left: 50px; top: 50px">{{label}}</p>
+<p style="margin: 0; position: absolute; right: 50px; top: 50px; text-align: right">{{ort}}</p>
+<h1 style="margin: 0; position: absolute; left: 50px; top: 194px; width: 980px; font-family: 'trajan-sans-pro', 'Trajan Sans Pro', serif; font-weight: 600; font-size: {{size}}px; line-height: 130%; letter-spacing: 0.02em; text-align: justify; text-align-last: left; hyphens: manual">{{headline}}</h1>
+<p style="margin: 0; position: absolute; left: 50px; bottom: 50px">{{footer}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Soil","Snow","Ice","Forest","Velvet"],"default":"Velvet","section":"Template"},"size":{"editor":"range","min":48,"max":96,"step":1,"default":85,"section":"Template"},"label":{"editor":"text","default":"Chalet Monti","section":"Inhalt"},"ort":{"editor":"text","default":"gaschurn, montafon","section":"Inhalt"},"headline":{"editor":"text","default":"Dein Urlaub nach deinen Regeln, ob 3 Nächte oder 3 Wochen, mit oder ohne Frühstück.","section":"Inhalt"},"footer":{"editor":"text","default":"6 Apartments aus Holz. mehr Berg, weniger Hotel.","section":"Inhalt"},"$preview":{"width":1080,"height":1350}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var THEMES = {
+      Soil:   { bg: '#1c1619', fg: '#f2f2f2' },
+      Snow:   { bg: '#f2f2f2', fg: '#1c1619' },
+      Ice:    { bg: '#c3dbff', fg: '#223125' },
+      Forest: { bg: '#223125', fg: '#f2f2f2' },
+      Velvet: { bg: '#560000', fg: '#f2f2f2' }
+    };
+    var t = THEMES[this.props.theme] || THEMES.Velvet;
+    return {
+      bg: t.bg, fg: t.fg,
+      size: this.props.size ?? 85,
+      label: this.props.label ?? 'Chalet Monti',
+      ort: this.props.ort ?? 'gaschurn, montafon',
+      headline: this.props.headline ?? 'Dein Urlaub nach deinen Regeln, ob 3 Nächte oder 3 Wochen, mit oder ohne Frühstück.',
+      footer: this.props.footer ?? '6 Apartments aus Holz. mehr Berg, weniger Hotel.'
+    };
+  }
+}
+</script>
+</body>
+</html>
