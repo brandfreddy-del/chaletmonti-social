@@ -20,7 +20,7 @@ Falls /home/claude/cm-social fehlt: `mkdir -p /home/claude/cm-social && cp -r to
 
 ## Status Bilder (posts/v2)
 - ALLE fertig (19.12.): Posts 13-23, Post 24 (=261218-Fr-Post-11-1.jpg), Stories 261220-a bis 261231-a (inkl. 261224-b), book-1/2/3.
-- AI-Label: Post 14, 16, 17, 19, 20, 22, 24, book-2 = ja (Visualisierungen/KI-Bilder). Post 13, 15, 18 (Slide 3 echtes Foto, aber Slide 2 Visualisierung -> ja), 21 = Post 21 echtes Foto (nein), 23 (Text, nein). Post 18 = ja.
+- AI-Label ja: Post 14, 16, 17, 18, 19, 20, 22, 24, Story book-2. AI-Label nein: Post 13, 15, 21, 23 und alle anderen Stories.
 - Karussell-Anzahl: 14=4, 16=5, 18=4, 20=3, 22=3.
 
 ## Posten
