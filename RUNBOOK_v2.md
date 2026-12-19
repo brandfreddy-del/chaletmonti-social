@@ -1,28 +1,30 @@
-# RUNBOOK v2 Chalet Monti (rekonstruiert 19.12. nach Umgebungswechsel)
-
-ACHTUNG: Die Arbeitsdateien in /home/claude/cm-social (build_plan_v2.py, render_v2.py, hybrid.py, assets) sind beim Umgebungswechsel am 19.12. verloren gegangen.
-Fertige Bilder liegen im Repo /home/claude/chaletmonti-social (GitHub brandfreddy-del/chaletmonti-social), posts/v2/.
-Pläne/Captions: Claude-Design-Canvas 21dface8-fd70-4f9a-a8a6-c1d832be9b9c (Seiten content2, stories2) und Projekt-Doc claude/content-plan-v2-eroeffnung.md.
+# RUNBOOK v2 Chalet Monti (neu aufgesetzt 19.12.)
+Repo: /home/claude/chaletmonti-social (GitHub brandfreddy-del/chaletmonti-social). Tooling-Backup im Repo unter tooling/ (render/, canvas/).
+Falls /home/claude/cm-social fehlt: `mkdir -p /home/claude/cm-social && cp -r tooling/render tooling/canvas tooling/assets /home/claude/cm-social/`.
 
 ## Regeln
-- Instagram, Account 17841448667437735, Windsor connector instagram (create_image_post / create_carousel_post / create_story).
-- Bild-URLs: https://raw.githubusercontent.com/brandfreddy-del/chaletmonti-social/<sha>/posts/v2/<datei>
-- AI-Bilder: is_ai_generated true, nichts über AI in der Caption. Echte Fotos: kein AI-Label.
-- Kein Mittelpunkt-Zeichen. Keine Eröffnungspreise. Gruppen offen formulieren ("Apartments kombinierbar"), nie ganzes Haus.
-- 17:00 nur Info an Freddy, keine Rückfrage. 18:00 posten. Stories ohne Link-Sticker automatisch.
-- Nichts im Cloud-Browser rendern, wenn Freddy nicht da ist. Fehlt ein Bild: Freddy sofort melden.
+- Instagram, Windsor connector instagram, Account 17841448667437735. Bilder: https://raw.githubusercontent.com/brandfreddy-del/chaletmonti-social/<sha>/posts/v2/<datei>
+- AI-Bilder/Visualisierungen: is_ai_generated true, nichts über AI in der Caption. Echte Fotos: nein.
+- Kein Mittelpunkt-Zeichen. Keine Eröffnungspreise. Gruppen offen ("Apartments kombinierbar"), nie ganzes Haus.
+- 17:00 nur Info (keine Rückfrage), 18:00 posten. Stories ohne Link-Sticker automatisch.
+- Cloud-Browser nur mit Freddy (Freigaben). Fehlt ein fertiges Bild zur Posting-Zeit: Freddy sofort melden.
+- Captions: plan/captions.md. Fehlt eine: nach den Regeln schreiben, in captions.md ergänzen, in der 17:00-Info zeigen.
 
-## Stories
-- Datei posts/v2/story-<YYMMDD>-<slot>.jpg. SHA mit git log -1 --format=%H -- <datei>. Fehlt die Datei: nicht posten, Freddy melden.
+## Rendern (neu)
+1. Canvas-Instanz (Claude-Design-Artefakt 21dface8-fd70-4f9a-a8a6-c1d832be9b9c, project/v2-...dc.html) liegt als canvas/<key>.dc.html (p13-1, p14-2, story-261220-a, story-book-3 ...). Bilder (/_blob/<id>) nach assets/blob/<id>.jpg (read_asset).
+2. `python3 render/dcrender.py <key> /tmp/rt/<key>.html`
+3. `python3 render/hybrid.py plan /tmp/rt/*.html` -> lokale @2x-PNGs + Trajan-Kacheln
+4. HTMLs nach render-v2/next/ committen, pushen; Cloud-Browser 1080x992, raw.githack.com/.../<sha>/render-v2/next/<key>.html#y=<top>, Titel "READY trajan"; Kacheln per browser_take_screenshot region scale 2 (Viewport-y = Kachel-y minus top)
+5. `python3 render/automatch.py /tmp/rt/<key>.html /tmp/fin/<key>.jpg '<regions-json>' <tiles...>` (ordnet Kacheln automatisch zu)
+6. Nach posts/v2/<YYMMDD>-<Wd>-Post-NN-<i>.jpg bzw. story-<...>.jpg, commit, push.
+
+## Status Bilder (posts/v2)
+- fertig: Post 13, Post 14 (1-4), Post 24 (=261218-Fr-Post-11-1.jpg), Stories 261220-a, 261221-a, 261222-a, book-2 (AI), book-3
+- offen: Posts 15-23, Stories ab 261223, book-1 vorhanden.
+
+## Posten
+Karussell create_carousel_post (image_urls), Einzelpost create_image_post, Story create_story. Danach media_id kurz an Freddy.
 
 ## 19.12.
-- 10:52 Story 261219-a (Countdown 7) gepostet, Media 18511409803097672.
-- Post 12 entfällt. REEL postet Freddy selbst aus der App (Trending Audio).
-- 17:00 Info mit Video /mnt/user-data/outputs/Reel-Eroeffnung-in-7-Tagen-v2.mp4 (per SendUserFile) + Caption:
-  „Noch 7 Tage. Vom Rohbau zum Chalet: So sah es die letzten Wochen auf unserer Baustelle in Gaschurn aus. Ab 26. Dezember checkst du hier ein, die ersten Termine sind frei. Link in der Bio. Schick das an alle, mit denen du diesen Winter in die Berge willst.
-  #chaletmonti #gaschurn #montafon #meinmontafon #silvrettamontafon“
-- 18:00 NICHT posten, nur Erinnerung an Freddy.
-
-## Später
-- Di 22.12.: Post 24 Terrasse & Kamin = posts/v2/261218-Fr-Post-11-1.jpg (AI ja), Wake fehlt noch.
-- Posts 13 bis 23 und Stories ab 20.12. (außer book-1) noch nicht gerendert, Tooling muss neu aufgesetzt werden.
+- 10:52 Story 7 gepostet (18511409803097672). Post 12 entfällt. 16:30-Wake: um 17:00 Reel-Info (Video /mnt/user-data/outputs/Reel-Eroeffnung-in-7-Tagen-v2.mp4 per SendUserFile + Caption aus captions.md). 18:00-Wake: NICHT posten, nur Erinnerung.
+## 22.12.: Post 24 per send_later (16:30 / 18:00).
