@@ -19,8 +19,9 @@ Falls /home/claude/cm-social fehlt: `mkdir -p /home/claude/cm-social && cp -r to
 6. Nach posts/v2/<YYMMDD>-<Wd>-Post-NN-<i>.jpg bzw. story-<...>.jpg, commit, push.
 
 ## Status Bilder (posts/v2)
-- fertig: Post 13, Post 14 (1-4), Post 24 (=261218-Fr-Post-11-1.jpg), Stories 261220-a, 261221-a, 261222-a, book-2 (AI), book-3
-- offen: Posts 15-23, Stories ab 261223, book-1 vorhanden.
+- ALLE fertig (19.12.): Posts 13-23, Post 24 (=261218-Fr-Post-11-1.jpg), Stories 261220-a bis 261231-a (inkl. 261224-b), book-1/2/3.
+- AI-Label: Post 14, 16, 17, 19, 20, 22, 24, book-2 = ja (Visualisierungen/KI-Bilder). Post 13, 15, 18 (Slide 3 echtes Foto, aber Slide 2 Visualisierung -> ja), 21 = Post 21 echtes Foto (nein), 23 (Text, nein). Post 18 = ja.
+- Karussell-Anzahl: 14=4, 16=5, 18=4, 20=3, 22=3.
 
 ## Posten
 Karussell create_carousel_post (image_urls), Einzelpost create_image_post, Story create_story. Danach media_id kurz an Freddy.
